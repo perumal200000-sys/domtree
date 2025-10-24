@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Handling Example</title>
+  <style>
+
+
+    body{
+        background-color: rgb(130, 219, 243);
+    }
+
+    h2{
+        text-align: center;
+        font-size: 30px;
+        color: lightpink;
+        margin-top: 10%;
+    }
+
+    #myForm{
+        text-align: center;
+        align-items: center;
+        font-size: 30px;
+    }
+
+    #display {
+        margin-left: 43%;
+        border-radius: 10px ;
+        width: 200px;
+        height: 100px;
+        background-color:white;
+    }
+
+    #clickBtn{
+        margin-left: 45%;
+        background-color: darkcyan;
+        color: white;
+        border-radius: 10px;
+        width: 150px;
+        height: 40px;
+    }
+
+
+  </style>
+</head>
+<body>
+  <h2>Event Handling</h2>
+
+  <form id="myForm">
+    <label for="myInput">Enter your Name:</label>
+    <input type="text" id="myInput" />
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="display"></p>
+  <button id="clickBtn">Click Me!</button>
+
+  <script>
+    // Show input value while typing
+    const input = document.getElementById("myInput");
+    const display = document.getElementById("display");
+
+    input.addEventListener("input", () => {
+      display.textContent = "Your Name Is: " + input.value;
+    });
+
+    // Handle form submit event
+    const form = document.getElementById("myForm");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault(); 
+      alert("Form submitted with value: " + input.value);
+    });
+
+   
+    const button = document.getElementById("clickBtn");
+    button.addEventListener("click", () => {
+      alert("Button was clicked!");
+    });
+  </script>
+</body>
+</html>
